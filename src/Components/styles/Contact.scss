@@ -1,0 +1,83 @@
+.contact{
+  width: 100%;
+  height: 100%;
+  background-color: white;
+}
+
+a{
+  color: grey;
+  text-decoration: none;
+}
+
+.inputs{
+  width: 60%;
+  height: 80%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+h1{
+  color: rgb(82,76,76);
+}
+
+input{
+  width: 100%;
+  align-items: center;
+  padding:20px;
+  outline: none;
+  border: none;
+}
+.message{
+  padding-bottom: 10rem;
+}
+
+.send__btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 14px 48px;
+  margin-top: 1.5rem;
+  background: linear-gradient(25deg, rgba(1, 60, 210, 0.85), rgba(255, 72, 6, 0.85));
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(1, 60, 210, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+
+  .send__icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(255, 72, 6, 0.4);
+
+    .send__icon {
+      transform: translateX(5px);
+    }
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 14px rgba(1, 60, 210, 0.25);
+  }
+}
+
+@media(max-width: 550px){
+  .inputs{
+    width: 80%;
+
+    input{
+      padding: 15px;
+    }
+  }
+}

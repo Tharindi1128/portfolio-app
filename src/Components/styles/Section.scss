@@ -1,0 +1,117 @@
+.sections__container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(to right, #3a6ea8 0%, #7b5ea7 45%, #d07050 100%);
+  padding: 4rem 5rem;
+  gap: 5rem;
+}
+
+.section__img {
+  flex-shrink: 0;
+
+  img {
+    width: 460px;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 6px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
+  }
+}
+
+.section__content {
+  flex: 1;
+
+  h1 {
+    font-size: 3rem;
+    color: #fff;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin-bottom: 2.2rem;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.section__boxes {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.section__box {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  border-bottom: 3px solid #4caf50;
+  padding: 1.1rem 2rem;
+  border-radius: 4px;
+  cursor: pointer;
+
+  opacity: 0;
+  transform: translateX(120px);
+  transition: opacity 0.55s ease, transform 0.55s ease, background 0.3s ease, color 0.3s ease;
+  transition-delay: var(--delay, 0s);
+
+  p {
+    color: #f0f0f0;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0;
+    transition: color 0.3s ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.28);
+
+    p {
+      color: #ff5252;
+    }
+  }
+}
+
+.sections__container.animate .section__box {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (max-width: 1200px) {
+  .sections__container {
+    padding: 3rem 3rem;
+    gap: 3rem;
+  }
+
+  .section__img img {
+    width: 340px;
+    height: 420px;
+  }
+
+  .section__content h1 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .sections__container {
+    flex-direction: column;
+    padding: 3rem 1.5rem;
+    gap: 2.5rem;
+    text-align: center;
+  }
+
+  .section__img img {
+    width: 100%;
+    max-width: 360px;
+    height: 300px;
+  }
+
+  .section__content h1 {
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+  }
+
+  .section__box {
+    text-align: left;
+  }
+}

@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './styles/Header.scss';
 import { Close,MenuBookOutlined } from '@mui/icons-material';
 import { Link } from "react-router-dom";
 
 const Header = () => {
+  const [active, setActive] = useState(false);
+
+  const showMenu =() => {
+    setActive(!active);
+  };
+
   return (
     <div className="header">
       <div className="header__logo">
@@ -13,7 +19,7 @@ const Header = () => {
       <nav>
         <ul>
           <li className="closed">
-            <Close className='close'/>
+            <Close className='close' onClick={showMenu}/>
           </li>
 
           <li>
@@ -46,7 +52,7 @@ const Header = () => {
       </nav>
 
       <div className="changer">
-        <MenuBookOutlined className="menu"/>
+        <MenuBookOutlined className="menu" onClick={showMenu}/>
     </div>
     </div>
   );  
